@@ -1,8 +1,33 @@
 # NodeSorting
-Map navigation assignment where I research differences in efficiency between the Dijkstra algorithm and ALT
 
+Compares two shortest-path algorithms, Dijkstra and ALT (A*, landmarks and triangle inequality), on a road network of the Nordic countries. Written in Java without graph libraries. University assignment, NTNU.
 
-Application that finds the shortest distance between any two given nodes, given that they are connected by road. The dataset is all crossroads in parts of northern Europe. The Program takes in two node numbers, and a given extra condition. You can select how many gas stations it should visit on its trip to the destination. 
+![Shortest path drawn on a map](VizualOfShortestPath.png)
 
-After that the algorithms will run, and you will get an output of how many nodes each algorithm checked was suitable for the trip, the time of the trip in total, and the time the algorithm used to complete the calculations. The path is also stored in a CSV file with each individual crossroad, this can be put into any other third party software to get a visual representation of the shortest path.
-![alt text](https://github.com/Heeeelyeeee/NodeSorting/blob/main/VizualOfShortestPath.png?raw=true)
+## What it does
+
+Given a start node and a goal node, the program:
+
+- finds the fastest route with both algorithms
+- prints how many nodes each algorithm visited, its average run time and the travel time of the route
+- writes the route as coordinates to CSV, so it can be drawn on a map
+- finds the nearest places of a given type, such as gas stations, from the start node
+
+ALT uses precomputed distances to and from a landmark to steer the search toward the goal, so it can visit fewer nodes than Dijkstra. This version uses one landmark, Mehamn in northern Norway.
+
+## Code
+
+| File | Contents |
+|---|---|
+| `src/FindTarget.java` | Dijkstra, ALT and nearest-by-type search |
+| `src/Filehandling.java` | Graph loading, landmark preprocessing, CSV output |
+| `src/Main.java` | Input and timing |
+
+## Run it
+
+The map files are not in this repository. The program expects these in the working directory: `NordicKanter.txt` (edges), `NordicNodeToCords.txt` (coordinates), `NordicNodeToName.txt` (place names and types), and the landmark files `NordicAlt.txt` and `NordicAltReverse.txt`, which `makeAltReversedGraph()` was used to generate.
+
+```sh
+javac -d out src/*.java
+java -cp out Main
+```
